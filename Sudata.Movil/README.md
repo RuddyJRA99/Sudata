@@ -29,7 +29,7 @@ La variable `BASE_PATH` indica la ruta donde se sirve la app (`/Sudata/` en GitH
 
 ## Diseño
 
-Material Design 3 sobre [Material UI](https://mui.com/material-ui/), con modo claro y oscuro según el teléfono.
+Material Design 3 sobre [Material UI](https://mui.com/material-ui/), con modo claro y oscuro según el teléfono. La pantalla de ejecución de una rutina es siempre oscura.
 
 - `src/theme/colorRoles.ts`: genera la paleta a partir del color de marca (`SEED_COLOR`)
 - `src/theme/theme.ts`: formas, tipografía y medidas de Material 3 para los componentes
