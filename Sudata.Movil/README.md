@@ -20,6 +20,11 @@ La app debe servirse por **HTTPS** (`localhost` es la única excepción).
 
 El nombre, los colores y los íconos del manifest están en `vite.config.ts`.
 
+## Licencia
+
+Este proyecto está disponible bajo la [PolyForm Noncommercial License 1.0.0](../LICENSE).
+Permite el uso, modificación y distribución para fines no comerciales, conforme a sus términos.
+
 ## Publicación
 
 Cada merge a `main` que cambie `Sudata.Movil/` ejecuta `.github/workflows/deploy-pages.yml`: pasa el
