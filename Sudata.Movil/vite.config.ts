@@ -2,8 +2,12 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
+// Path the app is served from, with a trailing slash. GitHub Pages uses "/Sudata/".
+const base = process.env.BASE_PATH || '/'
+
 // https://vite.dev/config/
 export default defineConfig({
+  base,
   plugins: [
     react(),
     VitePWA({
@@ -12,13 +16,13 @@ export default defineConfig({
       // The font must also work offline; other alphabets are downloaded only if needed.
       workbox: { globPatterns: ['**/*.{js,css,html}', '**/roboto-latin-*.woff2'] },
       manifest: {
-        id: '/',
+        id: base,
         name: 'Sudata Móvil',
         short_name: 'Sudata',
         description: 'Aplicación móvil de Sudata',
         lang: 'es',
-        start_url: '/',
-        scope: '/',
+        start_url: base,
+        scope: base,
         display: 'standalone',
         theme_color: '#0f4c81',
         background_color: '#0f4c81',

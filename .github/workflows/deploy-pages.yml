@@ -1,0 +1,63 @@
+name: Deploy to GitHub Pages
+
+on:
+  # A merge into main is a push to main.
+  push:
+    branches: [main]
+    paths:
+      - 'Sudata.Movil/**'
+      - '.github/workflows/deploy-pages.yml'
+  # Allows running it by hand from the Actions tab.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deployment at a time, without cancelling one that is in progress.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: read
+    defaults:
+      run:
+        working-directory: Sudata.Movil
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: Sudata.Movil/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - uses: actions/configure-pages@v6
+        id: pages
+      - run: npm run build
+        env:
+          # "/Sudata" on github.io, empty with a custom domain.
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: Sudata.Movil/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deployment

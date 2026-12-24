@@ -20,6 +20,13 @@ La app debe servirse por **HTTPS** (`localhost` es la única excepción).
 
 El nombre, los colores y los íconos del manifest están en `vite.config.ts`.
 
+## Publicación
+
+Cada merge a `main` que cambie `Sudata.Movil/` ejecuta `.github/workflows/deploy-pages.yml`: pasa el
+lint y las pruebas, compila y publica en GitHub Pages. Si algo falla, no se publica.
+
+La variable `BASE_PATH` indica la ruta donde se sirve la app (`/Sudata/` en GitHub Pages, `/` en local).
+
 ## Diseño
 
 Material Design 3 sobre [Material UI](https://mui.com/material-ui/), con modo claro y oscuro según el teléfono.
