@@ -18,6 +18,7 @@ import { unlockSound } from './routines/player/signal.ts'
 import { ResumeDialog, type PendingRun } from './routines/ResumeDialog.tsx'
 import type { Workout } from './routines/workout.ts'
 import { WorkoutHistory } from './routines/WorkoutHistory.tsx'
+import { DarkScreen } from './theme/DarkScreen.tsx'
 
 type Screen =
   | { name: 'list' }
@@ -80,7 +81,11 @@ function App({ activeWorkout }: { activeWorkout?: Workout }) {
 
   // While a routine runs there is nothing else on screen.
   if (screen.name === 'player') {
-    return <WorkoutPlayer source={screen.source} onClose={showList} />
+    return (
+      <DarkScreen>
+        <WorkoutPlayer source={screen.source} onClose={showList} />
+      </DarkScreen>
+    )
   }
 
   function getTopBar(current: Exclude<Screen, { name: 'player' }>) {

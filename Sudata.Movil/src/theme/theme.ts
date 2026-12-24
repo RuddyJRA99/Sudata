@@ -1,4 +1,4 @@
-import { createTheme } from '@mui/material/styles'
+import { createTheme, type ThemeOptions } from '@mui/material/styles'
 import type { IntensityLevel, RoutineEvent } from '../routines/routine.ts'
 import { createColorRoles, type ColorRoles } from './colorRoles.ts'
 
@@ -62,13 +62,8 @@ function createPalette(isDark: boolean) {
   }
 }
 
-export const theme = createTheme({
-  // Follows the light or dark mode of the phone.
-  cssVariables: true,
-  colorSchemes: {
-    light: { palette: createPalette(false) },
-    dark: { palette: createPalette(true) },
-  },
+/** Everything but the colors. */
+const OPTIONS: ThemeOptions = {
   shape: { borderRadius: 4 },
   typography: {
     fontFamily: '"Roboto Variable", Roboto, system-ui, sans-serif',
@@ -102,14 +97,14 @@ export const theme = createTheme({
             {
               props: { variant: 'tonal' },
               style: {
-                color: theme.vars.palette.roles.onSecondaryContainer,
-                backgroundColor: theme.vars.palette.roles.secondaryContainer,
+                color: (theme.vars ?? theme).palette.roles.onSecondaryContainer,
+                backgroundColor: (theme.vars ?? theme).palette.roles.secondaryContainer,
               },
             },
             { props: { variant: 'text' }, style: { paddingInline: 16 } },
           ],
         }),
-        outlined: ({ theme }) => ({ borderColor: theme.vars.palette.roles.outline }),
+        outlined: ({ theme }) => ({ borderColor: (theme.vars ?? theme).palette.roles.outline }),
       },
     },
     MuiIconButton: {
@@ -117,7 +112,7 @@ export const theme = createTheme({
         root: ({ theme }) => ({
           width: TOUCH_TARGET,
           height: TOUCH_TARGET,
-          color: theme.vars.palette.roles.onSurfaceVariant,
+          color: (theme.vars ?? theme).palette.roles.onSurfaceVariant,
         }),
       },
     },
@@ -129,9 +124,9 @@ export const theme = createTheme({
           gap: 12,
           borderRadius: 16,
           fontSize: '1rem',
-          color: theme.vars.palette.roles.onPrimaryContainer,
-          backgroundColor: theme.vars.palette.roles.primaryContainer,
-          '&:hover': { backgroundColor: theme.vars.palette.roles.primaryContainer },
+          color: (theme.vars ?? theme).palette.roles.onPrimaryContainer,
+          backgroundColor: (theme.vars ?? theme).palette.roles.primaryContainer,
+          '&:hover': { backgroundColor: (theme.vars ?? theme).palette.roles.primaryContainer },
         }),
       },
     },
@@ -146,7 +141,7 @@ export const theme = createTheme({
       styleOverrides: {
         paper: ({ theme }) => ({
           borderRadius: 28,
-          backgroundColor: theme.vars.palette.roles.surfaceContainerHigh,
+          backgroundColor: (theme.vars ?? theme).palette.roles.surfaceContainerHigh,
         }),
       },
     },
@@ -156,7 +151,7 @@ export const theme = createTheme({
     MuiMenu: {
       styleOverrides: {
         paper: ({ theme }) => ({
-          backgroundColor: theme.vars.palette.roles.surfaceContainer,
+          backgroundColor: (theme.vars ?? theme).palette.roles.surfaceContainer,
         }),
       },
     },
@@ -165,13 +160,13 @@ export const theme = createTheme({
     },
     MuiOutlinedInput: {
       styleOverrides: {
-        notchedOutline: ({ theme }) => ({ borderColor: theme.vars.palette.roles.outline }),
+        notchedOutline: ({ theme }) => ({ borderColor: (theme.vars ?? theme).palette.roles.outline }),
       },
     },
     MuiTabs: {
       styleOverrides: {
         root: ({ theme }) => ({
-          borderBottom: `1px solid ${theme.vars.palette.roles.outlineVariant}`,
+          borderBottom: `1px solid ${(theme.vars ?? theme).palette.roles.outlineVariant}`,
         }),
       },
     },
@@ -181,7 +176,7 @@ export const theme = createTheme({
           minWidth: 0,
           minHeight: TOUCH_TARGET,
           paddingInline: 4,
-          '&.Mui-selected': { color: theme.vars.palette.roles.onSurface },
+          '&.Mui-selected': { color: (theme.vars ?? theme).palette.roles.onSurface },
         }),
       },
     },
@@ -192,17 +187,17 @@ export const theme = createTheme({
       styleOverrides: {
         root: ({ theme }) => ({
           minHeight: TOUCH_TARGET,
-          color: theme.vars.palette.roles.onSurfaceVariant,
+          color: (theme.vars ?? theme).palette.roles.onSurfaceVariant,
           // The group joins its buttons; here each one keeps its own outline.
           '&&': {
             margin: 0,
             borderRadius: FULL_RADIUS,
-            border: `1px solid ${theme.vars.palette.roles.outline}`,
+            border: `1px solid ${(theme.vars ?? theme).palette.roles.outline}`,
           },
           '&&.Mui-selected, &&.Mui-selected:hover': {
-            color: theme.vars.palette.roles.onSecondaryContainer,
-            backgroundColor: theme.vars.palette.roles.secondaryContainer,
-            borderColor: theme.vars.palette.roles.secondaryContainer,
+            color: (theme.vars ?? theme).palette.roles.onSecondaryContainer,
+            backgroundColor: (theme.vars ?? theme).palette.roles.secondaryContainer,
+            borderColor: (theme.vars ?? theme).palette.roles.secondaryContainer,
           },
         }),
       },
@@ -224,11 +219,35 @@ export const theme = createTheme({
       styleOverrides: {
         root: ({ theme }) => ({
           borderRadius: 12,
-          color: theme.vars.palette.roles.onErrorContainer,
-          backgroundColor: theme.vars.palette.roles.errorContainer,
+          color: (theme.vars ?? theme).palette.roles.onErrorContainer,
+          backgroundColor: (theme.vars ?? theme).palette.roles.errorContainer,
         }),
         icon: { '&&': { color: 'inherit' } },
       },
     },
   },
+}
+
+export const theme = createTheme({
+  // Follows the light or dark mode of the phone.
+  cssVariables: true,
+  colorSchemes: {
+    light: { palette: createPalette(false) },
+    dark: { palette: createPalette(true) },
+  },
+  ...OPTIONS,
+})
+
+/**
+ * For what is dark whatever the mode of the phone. Its background is pure black,
+ * which leaves the pixels of an OLED screen off.
+ */
+const darkPalette = createPalette(true)
+export const darkTheme = createTheme({
+  palette: {
+    mode: 'dark',
+    ...darkPalette,
+    background: { ...darkPalette.background, default: '#000000' },
+  },
+  ...OPTIONS,
 })
