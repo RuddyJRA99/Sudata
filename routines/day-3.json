@@ -1,0 +1,157 @@
+{
+  "name": "Día 3",
+  "description": "",
+  "intensity": 7,
+  "schedule": {
+    "frequency": "weekly",
+    "interval": 1,
+    "weekdays": [
+      "FR"
+    ],
+    "startDate": "2026-12-28",
+    "time": "07:00",
+    "endDate": null
+  },
+  "blocks": [
+    {
+      "type": "repeat",
+      "times": 3,
+      "children": [
+        {
+          "type": "repts",
+          "name": "Remo con pecho apoyado",
+          "description": "",
+          "notes": "80 lb",
+          "weightKg": 36.3,
+          "minAmount": 8,
+          "maxAmount": 8
+        },
+        {
+          "type": "rest",
+          "notes": "",
+          "durationSeconds": 90
+        }
+      ]
+    },
+    {
+      "type": "repeat",
+      "times": 3,
+      "children": [
+        {
+          "type": "repts",
+          "name": "Press de hombros en máquina",
+          "description": "",
+          "notes": "45 lb",
+          "weightKg": 20.4,
+          "minAmount": 8,
+          "maxAmount": 8
+        },
+        {
+          "type": "rest",
+          "notes": "",
+          "durationSeconds": 90
+        }
+      ]
+    },
+    {
+      "type": "repeat",
+      "times": 2,
+      "children": [
+        {
+          "type": "repts",
+          "name": "Jalón al pecho agarre neutro",
+          "description": "",
+          "notes": "110 lb",
+          "weightKg": 49.9,
+          "minAmount": 10,
+          "maxAmount": 10
+        },
+        {
+          "type": "rest",
+          "notes": "",
+          "durationSeconds": 90
+        }
+      ]
+    },
+    {
+      "type": "repeat",
+      "times": 2,
+      "children": [
+        {
+          "type": "repts",
+          "name": "Aperturas de pecho en máquina",
+          "description": "",
+          "notes": "77 lb",
+          "weightKg": 34.9,
+          "minAmount": 12,
+          "maxAmount": 12
+        },
+        {
+          "type": "rest",
+          "notes": "",
+          "durationSeconds": 90
+        }
+      ]
+    },
+    {
+      "type": "repeat",
+      "times": 2,
+      "children": [
+        {
+          "type": "repts",
+          "name": "Pájaros en máquina (deltoides posterior)",
+          "description": "",
+          "notes": "88 lb",
+          "weightKg": 39.9,
+          "minAmount": 12,
+          "maxAmount": 12
+        },
+        {
+          "type": "rest",
+          "notes": "",
+          "durationSeconds": 90
+        }
+      ]
+    },
+    {
+      "type": "repeat",
+      "times": 2,
+      "children": [
+        {
+          "type": "repts",
+          "name": "Curl de bíceps en polea",
+          "description": "",
+          "notes": "77 lb",
+          "weightKg": 34.9,
+          "minAmount": 10,
+          "maxAmount": 10
+        },
+        {
+          "type": "rest",
+          "notes": "",
+          "durationSeconds": 90
+        }
+      ]
+    },
+    {
+      "type": "repeat",
+      "times": 2,
+      "children": [
+        {
+          "type": "repts",
+          "name": "Extensión de tríceps en polea",
+          "description": "",
+          "notes": "55 lb",
+          "weightKg": 24.9,
+          "minAmount": 10,
+          "maxAmount": 10
+        },
+        {
+          "type": "rest",
+          "notes": "",
+          "durationSeconds": 90
+        }
+      ]
+    }
+  ]
+}

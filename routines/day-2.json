@@ -1,0 +1,137 @@
+{
+  "name": "Día 2",
+  "description": "",
+  "intensity": 7,
+  "schedule": {
+    "frequency": "weekly",
+    "interval": 1,
+    "weekdays": [
+      "WE"
+    ],
+    "startDate": "2026-12-28",
+    "time": "07:00",
+    "endDate": null
+  },
+  "blocks": [
+    {
+      "type": "repeat",
+      "times": 3,
+      "children": [
+        {
+          "type": "repts",
+          "name": "Prensa de piernas",
+          "description": "",
+          "notes": "6 × 45 lb",
+          "weightKg": 122.5,
+          "minAmount": 10,
+          "maxAmount": 10
+        },
+        {
+          "type": "rest",
+          "notes": "",
+          "durationSeconds": 90
+        }
+      ]
+    },
+    {
+      "type": "repeat",
+      "times": 2,
+      "children": [
+        {
+          "type": "repts",
+          "name": "Sentadilla en Smith",
+          "description": "",
+          "notes": "2 × 70 lb",
+          "weightKg": 63.5,
+          "minAmount": 8,
+          "maxAmount": 8
+        },
+        {
+          "type": "rest",
+          "notes": "",
+          "durationSeconds": 90
+        }
+      ]
+    },
+    {
+      "type": "repeat",
+      "times": 2,
+      "children": [
+        {
+          "type": "repts",
+          "name": "Extensión de cuádriceps",
+          "description": "",
+          "notes": "77 lb",
+          "weightKg": 34.9,
+          "minAmount": 12,
+          "maxAmount": 12
+        },
+        {
+          "type": "rest",
+          "notes": "",
+          "durationSeconds": 90
+        }
+      ]
+    },
+    {
+      "type": "repeat",
+      "times": 3,
+      "children": [
+        {
+          "type": "repts",
+          "name": "Curl femoral sentado",
+          "description": "",
+          "notes": "77 lb",
+          "weightKg": 34.9,
+          "minAmount": 10,
+          "maxAmount": 10
+        },
+        {
+          "type": "rest",
+          "notes": "",
+          "durationSeconds": 90
+        }
+      ]
+    },
+    {
+      "type": "repeat",
+      "times": 3,
+      "children": [
+        {
+          "type": "repts",
+          "name": "Pantorrillas en máquina",
+          "description": "",
+          "notes": "2 × 45 lb",
+          "weightKg": 40.8,
+          "minAmount": 12,
+          "maxAmount": 12
+        },
+        {
+          "type": "rest",
+          "notes": "",
+          "durationSeconds": 90
+        }
+      ]
+    },
+    {
+      "type": "repeat",
+      "times": 2,
+      "children": [
+        {
+          "type": "repts",
+          "name": "Crunch abdominal en máquina",
+          "description": "",
+          "notes": "",
+          "weightKg": 0,
+          "minAmount": 15,
+          "maxAmount": 15
+        },
+        {
+          "type": "rest",
+          "notes": "",
+          "durationSeconds": 90
+        }
+      ]
+    }
+  ]
+}

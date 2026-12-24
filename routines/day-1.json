@@ -1,0 +1,157 @@
+{
+  "name": "Día 1",
+  "description": "",
+  "intensity": 7,
+  "schedule": {
+    "frequency": "weekly",
+    "interval": 1,
+    "weekdays": [
+      "MO"
+    ],
+    "startDate": "2026-12-28",
+    "time": "07:00",
+    "endDate": null
+  },
+  "blocks": [
+    {
+      "type": "repeat",
+      "times": 4,
+      "children": [
+        {
+          "type": "repts",
+          "name": "Press de pecho en máquina",
+          "description": "",
+          "notes": "2 × 35 lb",
+          "weightKg": 31.8,
+          "minAmount": 10,
+          "maxAmount": 10
+        },
+        {
+          "type": "rest",
+          "notes": "",
+          "durationSeconds": 90
+        }
+      ]
+    },
+    {
+      "type": "repeat",
+      "times": 4,
+      "children": [
+        {
+          "type": "repts",
+          "name": "Jalón al pecho",
+          "description": "",
+          "notes": "121 lb",
+          "weightKg": 54.9,
+          "minAmount": 8,
+          "maxAmount": 8
+        },
+        {
+          "type": "rest",
+          "notes": "",
+          "durationSeconds": 90
+        }
+      ]
+    },
+    {
+      "type": "repeat",
+      "times": 3,
+      "children": [
+        {
+          "type": "repts",
+          "name": "Press inclinado con mancuernas",
+          "description": "",
+          "notes": "35 lb",
+          "weightKg": 15.9,
+          "minAmount": 10,
+          "maxAmount": 10
+        },
+        {
+          "type": "rest",
+          "notes": "",
+          "durationSeconds": 90
+        }
+      ]
+    },
+    {
+      "type": "repeat",
+      "times": 4,
+      "children": [
+        {
+          "type": "repts",
+          "name": "Remo sentado en polea",
+          "description": "",
+          "notes": "110 lb",
+          "weightKg": 49.9,
+          "minAmount": 10,
+          "maxAmount": 10
+        },
+        {
+          "type": "rest",
+          "notes": "",
+          "durationSeconds": 90
+        }
+      ]
+    },
+    {
+      "type": "repeat",
+      "times": 3,
+      "children": [
+        {
+          "type": "repts",
+          "name": "Elevaciones laterales",
+          "description": "",
+          "notes": "20 lb",
+          "weightKg": 9.1,
+          "minAmount": 12,
+          "maxAmount": 12
+        },
+        {
+          "type": "rest",
+          "notes": "",
+          "durationSeconds": 90
+        }
+      ]
+    },
+    {
+      "type": "repeat",
+      "times": 3,
+      "children": [
+        {
+          "type": "repts",
+          "name": "Tríceps en polea",
+          "description": "",
+          "notes": "44 lb",
+          "weightKg": 20,
+          "minAmount": 10,
+          "maxAmount": 10
+        },
+        {
+          "type": "rest",
+          "notes": "",
+          "durationSeconds": 90
+        }
+      ]
+    },
+    {
+      "type": "repeat",
+      "times": 3,
+      "children": [
+        {
+          "type": "repts",
+          "name": "Curl de bíceps",
+          "description": "",
+          "notes": "20 lb",
+          "weightKg": 9.1,
+          "minAmount": 8,
+          "maxAmount": 8
+        },
+        {
+          "type": "rest",
+          "notes": "",
+          "durationSeconds": 90
+        }
+      ]
+    }
+  ]
+}
