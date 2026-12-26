@@ -1,4 +1,4 @@
-import { WEIGHT_UNITS, type RoutineBlock, type RoutineDraft } from './routine.ts'
+import { DEFAULT_LIST, WEIGHT_UNITS, type RoutineBlock, type RoutineDraft } from './routine.ts'
 import { WEEKDAYS, type Schedule } from './schedule.ts'
 import type { RoutineIssue } from './validateRoutine.ts'
 
@@ -214,6 +214,8 @@ export function parseRoutineJson(text: string): ParsedRoutine {
     intensity: reader.number(root, '', 'intensity'),
     schedule: readSchedule(reader, root.schedule),
     blocks: readBlocks(reader, reader.list(root, '', 'blocks'), 'blocks'),
+    // Not part of the JSON.
+    listName: DEFAULT_LIST,
   }
   return reader.issues.length > 0 ? { draft: null, issues: reader.issues } : { draft, issues: [] }
 }

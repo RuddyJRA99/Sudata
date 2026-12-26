@@ -65,6 +65,13 @@ export function getIntensityLevel(intensity: number): IntensityLevel {
   return intensity <= 6 ? 'medium' : 'high'
 }
 
+/** List where every routine starts. */
+export const DEFAULT_LIST = 'all'
+/** Not stored in any routine: it shows those scheduled for today. */
+export const TODAY_LIST = 'today'
+/** Its routines are left out of the other lists. */
+export const ARCHIVE_LIST = 'archive'
+
 export interface Routine {
   /** UUID generated on the device: avoids collisions if data is later synced with a server. */
   id: string
@@ -77,6 +84,7 @@ export interface Routine {
   blocks: RoutineBlock[]
   createdAt: Date
   updatedAt: Date
+  listName: string
 }
 
 /** What the user edits; the schedule is stored as `recurrence`. */
@@ -86,4 +94,5 @@ export interface RoutineDraft {
   intensity: number
   schedule: Schedule
   blocks: RoutineBlock[]
+  listName: string
 }

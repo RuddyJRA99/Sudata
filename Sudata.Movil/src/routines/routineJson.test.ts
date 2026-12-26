@@ -26,6 +26,7 @@ const draft: RoutineDraft = {
     },
     { type: 'countdown', name: 'Plank', description: '', notes: '', weight: 0, weightUnit: 'kg', durationSeconds: 30 },
   ],
+  listName: 'all',
 }
 const schedule = { frequency: 'daily', startDate: '2026-12-24', time: '07:00' }
 const minimal = { name: 'A', intensity: 5, schedule, blocks: [] as unknown[] }
@@ -44,6 +45,7 @@ describe('routineJson', () => {
       intensity: 5,
       schedule: { ...schedule, interval: 1, weekdays: [], endDate: null },
       blocks: [{ ...blocks[0], description: '', notes: '', weight: 0, weightUnit: 'kg' }],
+      listName: 'all',
     })
   })
 
