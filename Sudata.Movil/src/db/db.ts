@@ -1,5 +1,5 @@
 import Dexie, { type EntityTable } from 'dexie'
-import type { Routine } from '../routines/routine.ts'
+import { DEFAULT_LIST, type Routine } from '../routines/routine.ts'
 import type { Workout } from '../routines/workout.ts'
 import {
   addWeightUnits,
@@ -61,3 +61,14 @@ db.version(6)
       })
     await transaction.table('workouts').toCollection().modify(addWorkoutWeightUnits)
   })
+// Routines belong to a list; the ones saved before go to the default one.
+db.version(7)
+  .stores({})
+  .upgrade((transaction) =>
+    transaction
+      .table('routines')
+      .toCollection()
+      .modify((routine: Partial<Pick<Routine, 'listName'>>) => {
+        routine.listName ??= DEFAULT_LIST
+      }),
+  )

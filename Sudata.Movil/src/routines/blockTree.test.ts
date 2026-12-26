@@ -71,6 +71,7 @@ describe('blockTree', () => {
         frequency: 'daily', interval: 1, weekdays: [], startDate: '2026-12-23', time: '07:00', endDate: null,
       },
       blocks: [repeat(createBlock('repts'))],
+      listName: 'all',
     })
     expect(issues.map(({ path }) => path)).toEqual([`${formatPath([0, 0])}.name`])
   })

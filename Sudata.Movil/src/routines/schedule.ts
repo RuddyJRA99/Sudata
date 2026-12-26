@@ -109,6 +109,14 @@ export function getNextOccurrence(recurrence: string, after: Date): Date | null 
   )
 }
 
+/** Occurrence on the day of the given moment, even if its time has passed; null if none. */
+export function getOccurrenceOn(recurrence: string, day: Date): Date | null {
+  // A second before the day starts, so that an occurrence at midnight counts.
+  const before = new Date(day.getFullYear(), day.getMonth(), day.getDate(), 0, 0, -1)
+  const next = getNextOccurrence(recurrence, before)
+  return next?.toDateString() === day.toDateString() ? next : null
+}
+
 /** Weekly from today, with no weekday chosen yet. */
 export function createDefaultSchedule(today: Date): Schedule {
   const pad = (value: number) => String(value).padStart(2, '0')
