@@ -7,11 +7,11 @@ import { useState } from 'react'
 import { AboutScreen } from './about/AboutScreen.tsx'
 import { AppMenu } from './components/AppMenu.tsx'
 import { TopBar } from './components/TopBar.tsx'
-import { deleteRoutine, getRoutine } from './db/routines.ts'
+import { deleteRoutine, getRoutine, moveRoutine } from './db/routines.ts'
 import { discardWorkout, getPendingWorkout } from './db/workouts.ts'
 import { TranslatableError } from './languages/TranslatableError.ts'
 import { useLanguage, type TextKey } from './languages/language.ts'
-import type { Routine } from './routines/routine.ts'
+import { ARCHIVE_LIST, DEFAULT_LIST, type Routine } from './routines/routine.ts'
 import { RoutineEditor } from './routines/RoutineEditor.tsx'
 import { RoutineList } from './routines/RoutineList.tsx'
 import { WorkoutPlayer, type PlayerSource } from './routines/player/WorkoutPlayer.tsx'
@@ -138,13 +138,12 @@ function App({ activeWorkout }: { activeWorkout?: Workout }) {
         {screen.name === 'list' && (
           <RoutineList
             onCreate={() => setScreen({ name: 'editor', routine: null })}
-            onCreateFromJson={() =>
-              setScreen({ name: 'editor', routine: null, startWithJson: true })
-            }
             onStart={handleStart}
             onHistory={(id) => openRoutine(id, (routine) => ({ name: 'history', routine }))}
             onEdit={(id) => openRoutine(id, (routine) => ({ name: 'editor', routine }))}
             onDelete={(id) => run(() => deleteRoutine(id), 'error.deleteFailed')}
+            onArchive={(id) => run(() => moveRoutine(id, ARCHIVE_LIST), 'error.saveFailed')}
+            onUnarchive={(id) => run(() => moveRoutine(id, DEFAULT_LIST), 'error.saveFailed')}
           />
         )}
         {screen.name === 'about' && <AboutScreen />}

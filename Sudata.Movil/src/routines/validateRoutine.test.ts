@@ -25,7 +25,7 @@ const schedule: Schedule = {
   time: '07:00',
   endDate: null,
 }
-const valid: RoutineDraft = { name: 'Legs', description: '', intensity: 7, schedule, blocks: [squats] }
+const valid: RoutineDraft = { name: 'Legs', description: '', intensity: 7, schedule, blocks: [squats], listName: 'all' }
 
 const repeat = (children: RoutineBlock[], times = 3): RoutineBlock => ({
   type: 'repeat',

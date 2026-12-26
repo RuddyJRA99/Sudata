@@ -13,7 +13,7 @@ import { BlockEditor } from './blocks/BlockEditor.tsx'
 import { EditorTabs } from './EditorTabs.tsx'
 import { IntensityField } from './IntensityField.tsx'
 import { JsonField } from './JsonField.tsx'
-import type { Routine, RoutineDraft } from './routine.ts'
+import { DEFAULT_LIST, type Routine, type RoutineDraft } from './routine.ts'
 import { parseRoutineJson, toRoutineJson } from './routineJson.ts'
 import { createDefaultSchedule, fromRecurrence } from './schedule.ts'
 import { ScheduleFields } from './ScheduleFields.tsx'
@@ -37,10 +37,11 @@ function toDraft(routine: Routine | null): RoutineDraft {
       intensity: 5,
       schedule: createDefaultSchedule(new Date()),
       blocks: [],
+      listName: DEFAULT_LIST,
     }
   }
-  const { name, description, intensity, recurrence, blocks } = routine
-  return { name, description, intensity, schedule: fromRecurrence(recurrence), blocks }
+  const { name, description, intensity, recurrence, blocks, listName } = routine
+  return { name, description, intensity, schedule: fromRecurrence(recurrence), blocks, listName }
 }
 
 interface Props {
@@ -99,7 +100,7 @@ export function RoutineEditor({ routine, startWithJson = false, onClose }: Props
   function handleJsonChange(text: string) {
     setJsonText(text)
     const parsed = parseRoutineJson(text)
-    if (parsed.draft) setDraft(parsed.draft)
+    if (parsed.draft) setDraft({ ...parsed.draft, listName: draft.listName })
   }
 
   /** The written JSON cannot be turned into a routine, so closing it would lose it. */
@@ -137,7 +138,7 @@ export function RoutineEditor({ routine, startWithJson = false, onClose }: Props
     const parsed = parseRoutineJson(text)
     // A file that is understood is shown formatted; otherwise as it is, to correct it.
     setJsonText(parsed.draft ? toRoutineJson(parsed.draft) : text)
-    if (parsed.draft) setDraft(parsed.draft)
+    if (parsed.draft) setDraft({ ...parsed.draft, listName: draft.listName })
     setShowIssues(true)
     setError(null)
   }

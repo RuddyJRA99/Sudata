@@ -9,7 +9,7 @@ import Stack from '@mui/material/Stack'
 import TextField from '@mui/material/TextField'
 import { useRef, useState, type ChangeEvent } from 'react'
 import { useLanguage } from '../languages/language.ts'
-import type { RoutineDraft } from './routine.ts'
+import { DEFAULT_LIST, type RoutineDraft } from './routine.ts'
 import { toRoutineJson } from './routineJson.ts'
 import { createDefaultSchedule } from './schedule.ts'
 
@@ -62,6 +62,7 @@ export function JsonField({ text, hasError, onChange, onFileLoaded, onFileError 
         durationSeconds: 30,
       },
     ],
+    listName: DEFAULT_LIST,
   }
 
   async function handleFile(event: ChangeEvent<HTMLInputElement>) {
