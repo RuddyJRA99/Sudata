@@ -18,6 +18,7 @@ import { useState } from 'react'
 import { ConfirmDialog } from '../components/ConfirmDialog.tsx'
 import { deleteWorkout, listWorkouts, updateAchieved } from '../db/workouts.ts'
 import { TranslatableError } from '../languages/TranslatableError.ts'
+import { useEventName } from '../exercises/useEventName.ts'
 import { useLanguage, type TextKey } from '../languages/language.ts'
 import { describeWeight } from './describeWeight.ts'
 import type { Routine } from './routine.ts'
@@ -31,6 +32,7 @@ interface Props {
 export function WorkoutHistory({ routine }: Props) {
   const translation = useLanguage()
   const { language, t } = translation
+  const getEventName = useEventName()
   const [error, setError] = useState<TextKey | null>(null)
   // Kept after closing, so the text does not vanish during the closing animation.
   const [toDelete, setToDelete] = useState<Workout | null>(null)
@@ -75,8 +77,8 @@ export function WorkoutHistory({ routine }: Props) {
     )
   }
 
-  const describeSet = ({ name, setNumber }: SetResult) =>
-    t('workout.set', { name, number: setNumber })
+  const describeSet = (set: SetResult) =>
+    t('workout.set', { name: getEventName(set), number: set.setNumber })
 
   function describeTarget(set: SetResult): string {
     const { minAmount, maxAmount } = set

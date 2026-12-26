@@ -4,11 +4,13 @@ import type { RoutineEvent, WeightUnit } from './routine.ts'
 export interface SetResult {
   // Copied from the routine, so that editing it later does not alter the record.
   name: string
+  /** Absent if the event had no exercise, and in older records. */
+  exerciseSlug?: string
   minAmount: number
   maxAmount: number
   weight: number
   weightUnit: WeightUnit
-  /** Which set of the events with this name it is, from 1. */
+  /** Which set of this exercise (or of the events with this name) it is, from 1. */
   setNumber: number
   /** Real repetitions; null if the set was skipped or never written. */
   achieved: number | null

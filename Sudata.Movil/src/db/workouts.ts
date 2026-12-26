@@ -1,5 +1,5 @@
 import { TranslatableError } from '../languages/TranslatableError.ts'
-import { abandonWorkout } from '../routines/engine.ts'
+import { abandonWorkout } from '../routines/player/engine.ts'
 import { isValidAchieved, type Workout } from '../routines/workout.ts'
 import { db } from './db.ts'
 

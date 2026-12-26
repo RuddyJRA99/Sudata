@@ -14,6 +14,8 @@ interface ExerciseDetails extends EventDetails {
   /** Weight to lift or hold, in weightUnit; 0 if none. */
   weight: number
   weightUnit: WeightUnit
+  /** Exercise of the list in exercises/ that it performs; absent if it is none of them. */
+  exerciseSlug?: string
 }
 
 /** Ends by itself when its time runs out. */

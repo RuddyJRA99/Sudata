@@ -19,6 +19,11 @@ These rules apply to all code under this directory.
 - Only exception: static files that cannot run `t()` (`index.html` and the PWA manifest in
   `vite.config.ts`).
 
+## Tests
+
+- Do not run the automated tests after every change. Run them only when the user asks for it
+  or when preparing a commit.
+
 ## Mobile design (`Sudata.Movil`)
 
 - Every screen and component in `Sudata.Movil` must be designed for phones first and be
