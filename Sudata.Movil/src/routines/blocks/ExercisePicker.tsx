@@ -4,7 +4,7 @@ import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
 import {
   getExerciseName,
-  getExerciseNames,
+  getImageUrl,
   searchExercises,
   type Exercise,
 } from '../../exercises/exercises.ts'
@@ -13,6 +13,9 @@ import { useLanguage } from '../../languages/language.ts'
 
 /** Drawing hundreds of options makes a phone slow: searching narrows them. */
 const MAX_OPTIONS = 50
+
+/** Big enough to recognize the exercise, small enough to see several options. */
+const THUMBNAIL_SIZE = 56
 
 interface Props {
   /** Exercise of the event, if it has one. */
@@ -49,19 +52,31 @@ export function ExercisePicker({ slug, autoFocus, onChange }: Props) {
         searchExercises(options, inputValue).slice(0, MAX_OPTIONS)
       }
       renderOption={({ key, ...props }, exercise) => {
-        const name = getExerciseName(exercise, language)
-        const others = getExerciseNames(exercise).filter((other) => other !== name)
+        const { flat } = exercise.images
+        // The peak of the movement tells exercises apart better than the start.
+        const variant = flat.includes('peak') ? 'peak' : flat[0]
         return (
-          <li key={key} {...props}>
-            <Box sx={{ minWidth: 0, overflowWrap: 'anywhere' }}>
-              <Typography>{name}</Typography>
-              {others.length > 0 && (
-                <Typography variant="body2" color="textSecondary">
-                  {others.join(' · ')}
-                </Typography>
-              )}
-            </Box>
-          </li>
+          <Box component="li" key={key} {...props} sx={{ gap: 1.5 }}>
+            {/* Decorative: the name beside it already says what it is. */}
+            <Box
+              component="img"
+              src={getImageUrl(exercise, variant)}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              width={THUMBNAIL_SIZE}
+              height={THUMBNAIL_SIZE}
+              sx={{
+                flexShrink: 0,
+                objectFit: 'cover',
+                borderRadius: 2,
+                bgcolor: 'roles.surfaceContainerHighest',
+              }}
+            />
+            <Typography sx={{ minWidth: 0, overflowWrap: 'anywhere' }}>
+              {getExerciseName(exercise, language)}
+            </Typography>
+          </Box>
         )
       }}
       noOptionsText={t('exercise.noResults')}
