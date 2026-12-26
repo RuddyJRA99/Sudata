@@ -14,7 +14,11 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.ico', 'logo.svg', 'apple-touch-icon-180x180.png'],
       // The font must also work offline; other alphabets are downloaded only if needed.
-      workbox: { globPatterns: ['**/*.{js,css,html}', '**/roboto-latin-*.woff2'] },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html}', '**/roboto-latin-*.woff2'],
+        // The exercises (src/exercises/free.json) are over the default 2 MiB.
+        maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
+      },
       manifest: {
         id: base,
         name: 'Sudata Móvil',

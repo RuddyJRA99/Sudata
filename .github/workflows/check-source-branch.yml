@@ -1,0 +1,22 @@
+name: Check source branch
+
+# GitHub rulesets cannot limit which branch a pull request comes from, so this
+# check does it. The ruleset of main must require it.
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited]
+
+permissions: {}
+
+jobs:
+  check-source-branch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # A fork can also have a branch called develop, so the repository is checked too.
+      - name: Only develop can be merged into main
+        if: github.head_ref != 'develop' || github.event.pull_request.head.repo.full_name != github.repository
+        run: |
+          echo "Only the develop branch of this repository can be merged into main."
+          exit 1
