@@ -61,9 +61,9 @@ entre reanudar o empezar de cero, y el tiempo fuera no cuenta. Si la app se cier
 pantalla, al abrirla continúa donde estaba.
 
 - `src/routines/routine.ts`: tipos de la rutina y sus bloques
-- `src/routines/engine.ts`: motor de ejecución (pasos, temporizador, pausa, salto y registro)
+- `src/routines/player/engine.ts`: motor de ejecución (pasos, temporizador, pausa, salto y registro)
 - `src/routines/workout.ts`: registro de un entrenamiento, con su duración y lo logrado en cada serie
-- `src/routines/player/`: pantalla de ejecución
+- `src/routines/player/`: todo lo que se usa al iniciar una rutina: motor, pantallas, sonido y diálogo para continuar
 - `src/routines/schedule.ts`: programación, guardada como texto iCalendar (`DTSTART` + `RRULE`)
 - `src/routines/validateRoutine.ts`: reglas que debe cumplir una rutina para guardarse
 - `src/routines/routineJson.ts`: lee y escribe el JSON de una rutina, y dice dónde están los errores
@@ -107,7 +107,7 @@ como texto iCalendar.
 
 - `frequency`: `daily` o `weekly`. `weekdays`: `MO`, `TU`, `WE`, `TH`, `FR`, `SA`, `SU`.
 - `weightUnit`: `kg` o `lb`. Es obligatoria cuando hay `weight`.
-- Opcionales: `description`, `notes`, `weight`, `interval`, `endDate` y, si es diaria, `weekdays`.
+- Opcionales: `exerciseSlug` (ejercicio de la lista de `src/exercises/`), `description`, `notes`, `weight`, `interval`, `endDate` y, si es diaria, `weekdays`.
 
 ## Idiomas
 
@@ -118,3 +118,13 @@ Al abrir se usa el último elegido o, si no hay, el del teléfono (español si n
   Los valores variables van entre llaves: `"Editar {title}"`.
 - **Agregar un idioma:** copiar `es.json` (por ejemplo a `pt.json`), traducirlo y sumarlo a
   `loaders` en `src/languages/language.ts`. Si falta un texto, `npm run build` falla.
+
+## Créditos
+
+Exercise data by [RepDB](https://repdb.co)
+
+En la app, el crédito está en **Acerca de** (menú **⋮** de la lista de rutinas).
+
+Los ejercicios (`src/exercises/free.json`) son los del plan gratuito de RepDB. Su licencia exige que este crédito siga visible y no permite redistribuir los datos
+como dataset.
+

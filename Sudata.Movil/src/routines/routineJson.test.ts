@@ -73,6 +73,13 @@ describe('routineJson', () => {
     expect(issues[0]).toMatchObject({ path, key })
   })
 
+  it('keeps the exercise an event is related to', () => {
+    const blocks = [{ type: 'repts', exerciseSlug: 'arnold-press', name: 'A', minAmount: 8, maxAmount: 8 }]
+    const { draft: result } = parse({ ...minimal, blocks })
+    expect(result!.blocks[0]).toMatchObject({ exerciseSlug: 'arnold-press' })
+    expect(toRoutineJson(result!)).toContain('"exerciseSlug": "arnold-press"')
+  })
+
   it.each(['', '{', '{"name": }'])('reports the syntax of %j', (text) => {
     const { draft: result, issues } = parseRoutineJson(text)
     expect(result).toBeNull()

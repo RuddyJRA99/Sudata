@@ -8,10 +8,11 @@ import type { RoutineIssue } from './validateRoutine.ts'
 type JsonObject = Record<string, unknown>
 
 const BLOCK_PROPERTIES = {
-  countdown: ['type', 'name', 'description', 'notes', 'weight', 'weightUnit', 'durationSeconds'],
+  countdown: ['type', 'exerciseSlug', 'name', 'description', 'notes', 'weight', 'weightUnit', 'durationSeconds'],
   rest: ['type', 'notes', 'durationSeconds'],
   repts: [
     'type',
+    'exerciseSlug',
     'name',
     'description',
     'notes',
@@ -143,7 +144,12 @@ function readBlock(reader: Reader, value: unknown, path: string): RoutineBlock |
   const allowsOldWeight = properties.includes('weight') && isOldWeight(block)
   reader.checkProperties(block, path, allowsOldWeight ? [...properties, 'weightKg'] : properties)
 
+  const readSlug = () => {
+    const exerciseSlug = reader.text(block, path, 'exerciseSlug', '')
+    return exerciseSlug ? { exerciseSlug } : {}
+  }
   const readExercise = () => ({
+    ...readSlug(),
     name: reader.text(block, path, 'name'),
     description: reader.text(block, path, 'description', ''),
     notes: reader.text(block, path, 'notes', ''),

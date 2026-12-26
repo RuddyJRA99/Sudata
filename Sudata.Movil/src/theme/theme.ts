@@ -156,7 +156,13 @@ const OPTIONS: ThemeOptions = {
       },
     },
     MuiMenuItem: {
-      styleOverrides: { root: { minHeight: TOUCH_TARGET } },
+      styleOverrides: {
+        root: ({ theme }) => ({
+          minHeight: TOUCH_TARGET,
+          // MUI lets them shrink on wide screens, a phone in landscape included.
+          [theme.breakpoints.up('sm')]: { minHeight: TOUCH_TARGET },
+        }),
+      },
     },
     MuiOutlinedInput: {
       styleOverrides: {

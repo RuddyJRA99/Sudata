@@ -12,7 +12,7 @@ import {
   skipStep,
   startWorkout,
   togglePause,
-} from '../engine.ts'
+} from './engine.ts'
 import type { Routine } from '../routine.ts'
 import type { Workout } from '../workout.ts'
 import { AchievedDrawer } from './AchievedDrawer.tsx'
@@ -191,6 +191,7 @@ export function WorkoutPlayer({ source, onClose }: { source: PlayerSource; onClo
     <>
       <EventView
         step={step}
+        nextStep={session.steps[session.stepIndex + 1]}
         remainingMs={getRemainingMs(session, now)}
         isPaused={!!session.timer && !isTiming}
         hasSaveError={hasSaveError}

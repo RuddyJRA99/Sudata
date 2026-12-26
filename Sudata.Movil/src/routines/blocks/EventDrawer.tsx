@@ -7,10 +7,13 @@ import ToggleButton from '@mui/material/ToggleButton'
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup'
 import Typography from '@mui/material/Typography'
 import { useId } from 'react'
+import { getExerciseName, type Exercise } from '../../exercises/exercises.ts'
+import { useExercises } from '../../exercises/useExercises.ts'
 import { useLanguage, type TextKey } from '../../languages/language.ts'
 import { WEIGHT_UNITS, type RoutineEvent, type WeightUnit } from '../routine.ts'
 import { APPEARANCE } from './appearance.ts'
 import { BlockIcon } from './BlockIcon.tsx'
+import { ExercisePicker } from './ExercisePicker.tsx'
 
 type NumberProperty = 'minAmount' | 'maxAmount' | 'durationSeconds' | 'weight'
 
@@ -26,8 +29,12 @@ interface Props {
 
 /** Fields of one event. Changes apply as they are written. */
 export function EventDrawer({ open, event, getError, onChange, onClose }: Props) {
-  const { t } = useLanguage()
+  const { language, t } = useLanguage()
   const titleId = useId()
+  const { exercises } = useExercises()
+  // With an exercise there is no name to write: it is the one of the exercise.
+  const hasExercise =
+    !!event && event.type !== 'rest' && !!exercises?.some(({ id }) => id === event.exerciseSlug)
 
   function fieldProps(property: string) {
     const message = getError(property)
@@ -41,12 +48,18 @@ export function EventDrawer({ open, event, getError, onChange, onClose }: Props)
       <TextField
         label={t(label)}
         multiline={property !== 'name'}
-        autoFocus={property === 'name' && !value}
         value={value}
         onChange={(e) => onChange({ ...event, [property]: e.target.value })}
         {...fieldProps(property)}
       />
     )
+  }
+
+  function handleExercise(exercise: Exercise | null) {
+    if (!event || event.type === 'rest') return
+    // The chosen exercise names the event; removing it leaves the name as it was.
+    const name = exercise ? getExerciseName(exercise, language) : event.name
+    onChange({ ...event, name, exerciseSlug: exercise?.id })
   }
 
   // Uncontrolled, so that the field is not rewritten in the middle of typing "0.5".
@@ -110,7 +123,16 @@ export function EventDrawer({ open, event, getError, onChange, onClose }: Props)
             </Typography>
           </Box>
 
-          {event.type !== 'rest' && textField('name', 'blocks.name')}
+          {event.type !== 'rest' && (
+            <>
+              <ExercisePicker
+                slug={event.exerciseSlug}
+                autoFocus={!event.name && !event.exerciseSlug}
+                onChange={handleExercise}
+              />
+              {(!hasExercise || getError('name')) && textField('name', 'blocks.name')}
+            </>
+          )}
           {event.type === 'repts' ? (
             <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1.5 }}>
               {numberField('minAmount', 'blocks.minAmount', event.minAmount)}

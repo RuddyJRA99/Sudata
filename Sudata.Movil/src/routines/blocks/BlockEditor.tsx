@@ -2,6 +2,7 @@ import Stack from '@mui/material/Stack'
 import Typography from '@mui/material/Typography'
 import { useState } from 'react'
 import { ConfirmDialog } from '../../components/ConfirmDialog.tsx'
+import { useEventName } from '../../exercises/useEventName.ts'
 import { useLanguage } from '../../languages/language.ts'
 import {
   appendBlock,
@@ -33,6 +34,7 @@ interface Props {
 /** Builds the routine by stacking blocks; repeats hold other blocks inside. */
 export function BlockEditor({ blocks, issues, onChange }: Props) {
   const { t } = useLanguage()
+  const getEventName = useEventName()
   // The paths are kept after closing, so nothing vanishes during the animation.
   const [editing, setEditing] = useState<BlockPath | null>(null)
   const [isEditing, setIsEditing] = useState(false)
@@ -93,7 +95,7 @@ export function BlockEditor({ blocks, issues, onChange }: Props) {
           const path = [...parent, index]
           const name =
             block.type === 'repts' || block.type === 'countdown'
-              ? block.name || t('blocks.unnamed')
+              ? getEventName(block) || t('blocks.unnamed')
               : t(APPEARANCE[block.type].name)
           const menu = (
             <BlockMenu

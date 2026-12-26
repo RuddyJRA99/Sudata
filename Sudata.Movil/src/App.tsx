@@ -4,10 +4,11 @@ import Alert from '@mui/material/Alert'
 import Container from '@mui/material/Container'
 import Snackbar from '@mui/material/Snackbar'
 import { useState } from 'react'
+import { AboutScreen } from './about/AboutScreen.tsx'
+import { AppMenu } from './components/AppMenu.tsx'
 import { TopBar } from './components/TopBar.tsx'
 import { deleteRoutine, getRoutine } from './db/routines.ts'
 import { discardWorkout, getPendingWorkout } from './db/workouts.ts'
-import { LanguageSelector } from './languages/LanguageSelector.tsx'
 import { TranslatableError } from './languages/TranslatableError.ts'
 import { useLanguage, type TextKey } from './languages/language.ts'
 import type { Routine } from './routines/routine.ts'
@@ -15,13 +16,14 @@ import { RoutineEditor } from './routines/RoutineEditor.tsx'
 import { RoutineList } from './routines/RoutineList.tsx'
 import { WorkoutPlayer, type PlayerSource } from './routines/player/WorkoutPlayer.tsx'
 import { unlockSound } from './routines/player/signal.ts'
-import { ResumeDialog, type PendingRun } from './routines/ResumeDialog.tsx'
+import { ResumeDialog, type PendingRun } from './routines/player/ResumeDialog.tsx'
 import type { Workout } from './routines/workout.ts'
 import { WorkoutHistory } from './routines/WorkoutHistory.tsx'
 import { DarkScreen } from './theme/DarkScreen.tsx'
 
 type Screen =
   | { name: 'list' }
+  | { name: 'about' }
   /** Without a routine it creates a new one. */
   | { name: 'editor'; routine: Routine | null; startWithJson?: boolean }
   | { name: 'history'; routine: Routine }
@@ -92,6 +94,11 @@ function App({ activeWorkout }: { activeWorkout?: Workout }) {
     switch (current.name) {
       case 'list':
         return { title: t('routines.title') }
+      case 'about':
+        return {
+          title: t('about.title'),
+          leave: { label: t('about.back'), icon: <ArrowBackIcon />, onClick: showList },
+        }
       case 'editor':
         return {
           title: t(current.routine ? 'routine.editTitle' : 'routine.newTitle'),
@@ -109,7 +116,13 @@ function App({ activeWorkout }: { activeWorkout?: Workout }) {
     <>
       <TopBar
         {...getTopBar(screen)}
-        actions={<LanguageSelector onError={() => setError('error.languageLoadFailed')} />}
+        actions={
+          <AppMenu
+            // Only from the list: leaving the editor would lose its changes.
+            onAbout={screen.name === 'list' ? () => setScreen({ name: 'about' }) : undefined}
+            onLanguageError={() => setError('error.languageLoadFailed')}
+          />
+        }
       />
       <Container
         component="main"
@@ -134,6 +147,7 @@ function App({ activeWorkout }: { activeWorkout?: Workout }) {
             onDelete={(id) => run(() => deleteRoutine(id), 'error.deleteFailed')}
           />
         )}
+        {screen.name === 'about' && <AboutScreen />}
         {screen.name === 'editor' && (
           <RoutineEditor
             routine={screen.routine}

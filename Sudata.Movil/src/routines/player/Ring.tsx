@@ -1,7 +1,7 @@
 import Box from '@mui/material/Box'
 import CircularProgress from '@mui/material/CircularProgress'
 import type { ReactNode } from 'react'
-import { LANDSCAPE } from './layout.ts'
+import { LANDSCAPE, LANDSCAPE_RING_SIZE } from './layout.ts'
 
 /** Thickness of the ring, relative to the 44 units of CircularProgress. */
 const THICKNESS = 1.6
@@ -30,7 +30,7 @@ export function Ring({ value, color, children }: Props) {
         width: 'min(80vw, 42dvh, 360px)',
         aspectRatio: '1',
         containerType: 'inline-size',
-        [LANDSCAPE]: { width: 'min(42vw, calc(100dvh - 48px))' },
+        [LANDSCAPE]: { width: LANDSCAPE_RING_SIZE },
       }}
     >
       <CircularProgress
