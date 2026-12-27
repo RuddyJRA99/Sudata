@@ -13,6 +13,7 @@ import Typography from '@mui/material/Typography'
 import { useState } from 'react'
 import { ConfirmDialog } from '../../components/ConfirmDialog.tsx'
 import { useLanguage } from '../../languages/language.ts'
+import { DISPLAY_FONT } from '../../theme/theme.ts'
 import { ARCHIVE_LIST, type Routine } from '../routine.ts'
 import { getNextOccurrence, getOccurrenceOn } from '../schedule.ts'
 import { RoutineMenu } from './RoutineMenu.tsx'
@@ -98,7 +99,7 @@ export function RoutineCards(props: Props) {
               >
                 <CardContent sx={{ flex: 1, pb: 1 }}>
                   <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1 }}>
-                    <Typography variant="h2" sx={{ flex: 1, minWidth: 0 }}>
+                    <Typography variant="h2" sx={{ ...DISPLAY_FONT, flex: 1, minWidth: 0 }}>
                       {routine.name}
                     </Typography>
                     <RoutineMenu

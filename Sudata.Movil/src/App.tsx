@@ -93,7 +93,7 @@ function App({ activeWorkout }: { activeWorkout?: Workout }) {
   function getTopBar(current: Exclude<Screen, { name: 'player' }>) {
     switch (current.name) {
       case 'list':
-        return { title: t('routines.title') }
+        return { title: t('routines.title'), hasDisplayTitle: true }
       case 'about':
         return {
           title: t('about.title'),

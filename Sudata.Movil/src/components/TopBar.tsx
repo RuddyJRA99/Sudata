@@ -4,15 +4,18 @@ import Toolbar from '@mui/material/Toolbar'
 import Typography from '@mui/material/Typography'
 import useScrollTrigger from '@mui/material/useScrollTrigger'
 import type { ReactNode } from 'react'
+import { DISPLAY_FONT } from '../theme/theme.ts'
 
 interface Props {
   title: string
+  /** Writes the title in the display font. */
+  hasDisplayTitle?: boolean
   /** Button that leaves the screen; the main screen has none. */
   leave?: { label: string; icon: ReactNode; onClick: () => void }
   actions: ReactNode
 }
 
-export function TopBar({ title, leave, actions }: Props) {
+export function TopBar({ title, hasDisplayTitle, leave, actions }: Props) {
   const isScrolled = useScrollTrigger({ disableHysteresis: true, threshold: 0 })
 
   return (
@@ -43,6 +46,8 @@ export function TopBar({ title, leave, actions }: Props) {
         <Typography
           variant="h1"
           sx={{
+            // The slanted letters start a little to the left of the text: the space keeps them whole.
+            ...(hasDisplayTitle && { ...DISPLAY_FONT, pl: 0.5, ml: -0.5 }),
             flex: 1,
             minWidth: 0,
             overflow: 'hidden',
