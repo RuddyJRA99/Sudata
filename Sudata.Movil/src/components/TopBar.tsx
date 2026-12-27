@@ -5,7 +5,7 @@ import Typography from '@mui/material/Typography'
 import useScrollTrigger from '@mui/material/useScrollTrigger'
 import type { SxProps, Theme } from '@mui/material/styles'
 import type { ReactNode } from 'react'
-import { DISPLAY_FONT } from '../theme/theme.ts'
+import { DISPLAY_FONT, MAIN_BAR_HEIGHT } from '../theme/theme.ts'
 
 interface Props {
   title: string
@@ -16,36 +16,36 @@ interface Props {
   actions: ReactNode
 }
 
-/** How far the background goes on below the bar while it fades out, in px. */
-const FADE_HEIGHT = 20
+/** How far the background goes on below the bar: behind the tabs of the lists and their margin. */
+const BACKGROUND_OVERFLOW = 56
+/** Last part of the background, where it fades out. */
+const FADE_HEIGHT = 24
+const FADE_MASK = `linear-gradient(#000 calc(100% - ${FADE_HEIGHT}px), transparent)`
 
 const getFadingBackground = (rgb: string) =>
   `linear-gradient(rgb(${rgb} / 0.9), rgb(${rgb} / 0.75))`
 
-function getMainStyles(isScrolled: boolean): SxProps<Theme> {
-  return (theme) => ({
-    pt: 'env(safe-area-inset-top)',
-    '&::before': {
-      content: '""',
-      position: 'absolute',
-      zIndex: -1,
-      inset: 0,
-      // Only over what scrolls: at the top it would cover the tabs of the lists.
-      bottom: isScrolled ? -FADE_HEIGHT : 0,
-      pointerEvents: 'none',
-      background: getFadingBackground('255 255 255'),
-      backdropFilter: 'blur(12px)',
-      WebkitBackdropFilter: 'blur(12px)',
-      // Fades the blur too, which a transparent color alone would cut off sharply.
-      maskImage: 'linear-gradient(#000 65%, transparent)',
-      WebkitMaskImage: 'linear-gradient(#000 65%, transparent)',
-    },
-    // White would hide the light text of the dark mode: its surface color instead.
-    ...theme.applyStyles('dark', {
-      '&::before': { background: getFadingBackground('17 20 24') },
-    }),
-  })
-}
+const MAIN_STYLES: SxProps<Theme> = (theme) => ({
+  pt: 'env(safe-area-inset-top)',
+  '&::before': {
+    content: '""',
+    position: 'absolute',
+    zIndex: -1,
+    inset: 0,
+    bottom: -BACKGROUND_OVERFLOW,
+    pointerEvents: 'none',
+    background: getFadingBackground('255 255 255'),
+    backdropFilter: 'blur(12px)',
+    WebkitBackdropFilter: 'blur(12px)',
+    // Fades the blur too, which a transparent color alone would cut off sharply.
+    maskImage: FADE_MASK,
+    WebkitMaskImage: FADE_MASK,
+  },
+  // White would hide the light text of the dark mode: its surface color instead.
+  ...theme.applyStyles('dark', {
+    '&::before': { background: getFadingBackground('17 20 24') },
+  }),
+})
 
 export function TopBar({ title, isMain, leave, actions }: Props) {
   const isScrolled = useScrollTrigger({ disableHysteresis: true, threshold: 0 })
@@ -57,7 +57,7 @@ export function TopBar({ title, isMain, leave, actions }: Props) {
       elevation={0}
       sx={
         isMain
-          ? getMainStyles(isScrolled)
+          ? MAIN_STYLES
           : {
               // Avoids the notch in standalone mode.
               pt: 'env(safe-area-inset-top)',
@@ -69,7 +69,7 @@ export function TopBar({ title, isMain, leave, actions }: Props) {
         disableGutters
         sx={{
           gap: 0.5,
-          ...(isMain ? { minHeight: { xs: 48, sm: 48 } } : { py: 0.5 }),
+          ...(isMain ? { minHeight: { xs: MAIN_BAR_HEIGHT, sm: MAIN_BAR_HEIGHT } } : { py: 0.5 }),
           pl: `calc(env(safe-area-inset-left) + ${leave ? 4 : 16}px)`,
           pr: 'calc(env(safe-area-inset-right) + 4px)',
         }}
