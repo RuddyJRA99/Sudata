@@ -97,8 +97,25 @@ export function RoutineCards(props: Props) {
                 sx={{ display: 'flex', flexDirection: 'column', overflowWrap: 'anywhere' }}
               >
                 <CardContent sx={{ flex: 1, pb: 1 }}>
-                  <Box sx={{ display: 'flex', alignItems: 'flex-start', gap: 1 }}>
-                    <Typography variant="h2" sx={{ flex: 1, minWidth: 0 }}>
+                  <Box
+                    sx={{
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      gap: 1,
+                      // The menu button is taller than the name: it must not push the text below.
+                      '& > button': { my: -1.5, mr: -1.5 },
+                    }}
+                  >
+                    <Typography
+                      variant="h2"
+                      sx={{
+                        flex: 1,
+                        minWidth: 0,
+                        fontSize: '1.125rem',
+                        lineHeight: 1.5 / 1.125,
+                        fontWeight: 600,
+                      }}
+                    >
                       {routine.name}
                     </Typography>
                     <RoutineMenu
