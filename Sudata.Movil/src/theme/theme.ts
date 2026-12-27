@@ -31,7 +31,7 @@ declare module '@mui/material/Button' {
 const TOUCH_TARGET = 48
 const FULL_RADIUS = 999
 
-/** Headings of the routines screen. The font has a single weight: the browser makes it bold. */
+/** Title of the routines screen. The font has a single weight: the browser makes it bold. */
 export const DISPLAY_FONT = {
   fontFamily: '"Shrikhand", "Roboto Variable", Roboto, system-ui, sans-serif',
   fontWeight: 700,
