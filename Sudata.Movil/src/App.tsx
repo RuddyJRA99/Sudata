@@ -93,7 +93,7 @@ function App({ activeWorkout }: { activeWorkout?: Workout }) {
   function getTopBar(current: Exclude<Screen, { name: 'player' }>) {
     switch (current.name) {
       case 'list':
-        return { title: t('routines.title') }
+        return { title: t('routines.title'), isMain: true }
       case 'about':
         return {
           title: t('about.title'),
@@ -129,7 +129,7 @@ function App({ activeWorkout }: { activeWorkout?: Workout }) {
         disableGutters
         maxWidth="md"
         sx={{
-          pt: 1,
+          pt: screen.name === 'list' ? 0 : 1,
           pb: 'calc(env(safe-area-inset-bottom) + 16px)',
           pl: 'calc(env(safe-area-inset-left) + 16px)',
           pr: 'calc(env(safe-area-inset-right) + 16px)',
