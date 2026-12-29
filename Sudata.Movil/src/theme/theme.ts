@@ -31,15 +31,6 @@ declare module '@mui/material/Button' {
 const TOUCH_TARGET = 48
 const FULL_RADIUS = 999
 
-/** Height of the top bar of the main screen, in px, without the safe area. */
-export const MAIN_BAR_HEIGHT = 48
-
-/** Title of the routines screen. The font has a single weight: the browser makes it bold. */
-export const DISPLAY_FONT = {
-  fontFamily: '"Shrikhand", "Roboto Variable", Roboto, system-ui, sans-serif',
-  fontWeight: 700,
-}
-
 // Green, yellow and red have a meaning of their own, so they do not come from the brand color.
 const LIGHT_INTENSITY = { low: '#2e9e4f', medium: '#f2b600', high: '#d93025' }
 const DARK_INTENSITY = { low: '#5bd778', medium: '#ffd54a', high: '#ff6659' }
