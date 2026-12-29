@@ -1,7 +1,6 @@
 import Tab from '@mui/material/Tab'
 import Tabs from '@mui/material/Tabs'
 import { useLanguage } from '../languages/language.ts'
-import { MAIN_BAR_HEIGHT } from '../theme/theme.ts'
 import { ARCHIVE_LIST, DEFAULT_LIST, TODAY_LIST } from './routine.ts'
 
 const LISTS = [TODAY_LIST, DEFAULT_LIST, ARCHIVE_LIST] as const
@@ -30,10 +29,6 @@ export function RoutineListTabs({ value, onChange, panelId }: Props) {
       scrollButtons={false}
       aria-label={t('routineLists.label')}
       sx={{
-        // Stays under the top bar, on top of the background that the bar extends behind it.
-        position: 'sticky',
-        top: `calc(env(safe-area-inset-top) + ${MAIN_BAR_HEIGHT}px)`,
-        zIndex: (theme) => theme.zIndex.appBar + 1,
         minHeight: 44,
         mb: 1.5,
         borderBottom: 0,
