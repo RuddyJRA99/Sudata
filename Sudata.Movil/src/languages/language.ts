@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { TranslatableError } from './TranslatableError.ts'
 
 /** es.json is the reference: it defines which texts every language must have. */
 type Texts = typeof import('./es.json')
@@ -14,31 +15,22 @@ const loaders = {
 export type Language = keyof typeof loaders
 
 const DEFAULT_LANGUAGE: Language = 'es'
-const PREFERENCE_KEY = 'sudata.language'
 
-/** Every language with its name written in that same language. */
-export const languages = (Object.keys(loaders) as Language[]).map((code) => {
+export const languageCodes = Object.keys(loaders) as Language[]
+
+/** The name of a language written in that same language. */
+export function getLanguageName(code: Language): string {
   const name = new Intl.DisplayNames([code], { type: 'language' }).of(code) ?? code
-  return { code, name: name.charAt(0).toLocaleUpperCase(code) + name.slice(1) }
-})
+  return name.charAt(0).toLocaleUpperCase(code) + name.slice(1)
+}
 
 // The only language in use; initLanguage() loads it before the first render.
 let current: { language: Language; texts: Texts } | undefined
 let lastRequest = 0
 const subscribers = new Set<() => void>()
 
-function isLanguage(code: string | null): code is Language {
-  return code !== null && Object.hasOwn(loaders, code)
-}
-
-function getPreferredLanguage(): Language {
-  try {
-    const saved = localStorage.getItem(PREFERENCE_KEY)
-    if (isLanguage(saved)) return saved
-  } catch {
-    // Storage is blocked: use the phone's language.
-  }
-  return navigator.languages.map((l) => l.split('-')[0]).find(isLanguage) ?? DEFAULT_LANGUAGE
+export function isLanguage(code: string): code is Language {
+  return Object.hasOwn(loaders, code)
 }
 
 async function loadLanguage(language: Language): Promise<void> {
@@ -52,25 +44,27 @@ async function loadLanguage(language: Language): Promise<void> {
   subscribers.forEach((notify) => notify())
 }
 
-/** Loads the saved language or, if there is none, the phone's language. */
-export async function initLanguage(): Promise<void> {
-  const preferred = getPreferredLanguage()
+/** Loads the language of the first render; the default one if it cannot. */
+export async function initLanguage(language: Language): Promise<void> {
   try {
-    await loadLanguage(preferred)
+    await loadLanguage(language)
   } catch (e) {
-    if (preferred === DEFAULT_LANGUAGE) throw e
+    if (language === DEFAULT_LANGUAGE) throw e
     await loadLanguage(DEFAULT_LANGUAGE)
+  }
+}
+
+/** Downloads the texts without using them yet, so that changing to them cannot fail. */
+export async function preloadLanguage(language: Language): Promise<void> {
+  try {
+    await loaders[language]()
+  } catch {
+    throw new TranslatableError('error.languageLoadFailed')
   }
 }
 
 export async function changeLanguage(language: Language): Promise<void> {
   await loadLanguage(language)
-  if (current?.language !== language) return
-  try {
-    localStorage.setItem(PREFERENCE_KEY, language)
-  } catch {
-    // The change applies to this session even if it cannot be saved.
-  }
 }
 
 function getCurrent() {

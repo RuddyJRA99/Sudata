@@ -179,7 +179,6 @@
   "about.copyright": "© 2026 Sergei Argutin (RepDB)",
   "about.disclaimer": "The exercise information is for guidance and is not medical advice. See a doctor before starting an exercise program.",
   "menu.open": "More options",
-  "menu.back": "Back",
   "routineLists.label": "Routine lists",
   "routineLists.all": "All",
   "routineLists.archive": "Archived",
@@ -190,5 +189,14 @@
   "routines.optionsRoutine": "More options of {name}",
   "routines.archive": "Archive",
   "routines.unarchive": "Unarchive",
-  "routines.unarchiveRoutine": "Unarchive {name}"
+  "routines.unarchiveRoutine": "Unarchive {name}",
+  "settings.title": "Settings",
+  "settings.back": "Back",
+  "settings.keepScreenOn": "Keep the screen on",
+  "settings.languageHelp": "Select the language you prefer",
+  "settings.keepScreenOn.never": "No",
+  "settings.keepScreenOn.timed": "Only countdown and rest events",
+  "settings.keepScreenOn.always": "All events",
+  "settings.keepScreenOnHelp": "If the phone locks, the timer keeps running, but it does not beep.",
+  "settings.keepScreenOnUnsupported": "This browser cannot keep the screen on."
 }

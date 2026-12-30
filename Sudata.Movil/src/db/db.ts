@@ -8,10 +8,12 @@ import {
   removeOldFields,
   type OldBlock,
 } from './migrateBlocks.ts'
+import type { StoredSetting } from './settings.ts'
 
 export const db = new Dexie('sudata') as Dexie & {
   routines: EntityTable<Routine, 'id'>
   workouts: EntityTable<Workout, 'id'>
+  settings: EntityTable<StoredSetting, 'name'>
 }
 
 // Only the primary key and the indexed fields are declared, not every column.
@@ -72,3 +74,5 @@ db.version(7)
         routine.listName ??= DEFAULT_LIST
       }),
   )
+// Adds the settings, one row each: a new setting needs no new version.
+db.version(8).stores({ settings: 'name' })

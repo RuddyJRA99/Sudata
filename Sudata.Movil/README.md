@@ -43,13 +43,29 @@ Al cambiar `SEED_COLOR`, actualizar también los `theme-color` de `index.html`.
 IndexedDB mediante [Dexie](https://dexie.org). Los datos viven solo en el dispositivo.
 
 - `src/db/db.ts`: tablas y versiones del esquema
-- `src/db/routines.ts` y `src/db/workouts.ts`: operaciones de cada tabla
+- `src/db/routines.ts`, `src/db/workouts.ts` y `src/db/settings.ts`: operaciones de cada tabla
 - `src/db/migrateBlocks.ts`: convierte las rutinas guardadas con versiones anteriores
 - `src/db/persistence.ts`: pide al navegador que no borre los datos
 
 Para agregar una tabla: definir su tipo, sumar una nueva `db.version(n)` en `db.ts`
 y crear un archivo con sus operaciones. Los componentes leen con `useLiveQuery`.
 Nunca modificar una versión ya publicada.
+
+## Ajustes
+
+Se cambian en **Ajustes** (menú **⋮** de la lista de rutinas) y se guardan al momento. La tabla
+`settings` tiene una fila por ajuste (`name`, `value`) y solo con lo que cambió el usuario: si falta
+o su valor no es válido, se usa el valor por defecto.
+
+- `src/settings/definitions.ts`: lista de ajustes, con sus opciones y valor por defecto
+- `src/settings/settings.ts`: carga los ajustes antes de dibujar la app y los deja en memoria;
+  los componentes leen con `useSettings`
+- `src/settings/SettingsScreen.tsx`: pantalla de ajustes
+
+El idioma es uno de los ajustes: sus opciones salen de los idiomas disponibles (ver **Idiomas**).
+
+Para agregar un ajuste: sumarlo a la lista, poner sus textos en los idiomas y su control en la
+pantalla. No necesita una nueva versión de la base de datos.
 
 ## Rutinas
 
@@ -112,7 +128,8 @@ como texto iCalendar.
 ## Idiomas
 
 Un archivo JSON por idioma en `src/languages/`. Solo se carga en memoria el idioma activo.
-Al abrir se usa el último elegido o, si no hay, el del teléfono (español si no está disponible).
+Se elige en **Ajustes**. Al abrir se usa el último elegido o, si no hay, el del teléfono (español si no
+está disponible).
 
 - **Agregar un texto:** sumar la clave en todos los JSON y usarla con `t('key')` de `useLanguage()`.
   Los valores variables van entre llaves: `"Editar {title}"`.

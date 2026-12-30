@@ -19,10 +19,13 @@ import { unlockSound } from './routines/player/signal.ts'
 import { ResumeDialog, type PendingRun } from './routines/player/ResumeDialog.tsx'
 import type { Workout } from './routines/workout.ts'
 import { WorkoutHistory } from './routines/WorkoutHistory.tsx'
+import { changeSetting } from './settings/settings.ts'
+import { SettingsScreen } from './settings/SettingsScreen.tsx'
 import { DarkScreen } from './theme/DarkScreen.tsx'
 
 type Screen =
   | { name: 'list' }
+  | { name: 'settings' }
   | { name: 'about' }
   /** Without a routine it creates a new one. */
   | { name: 'editor'; routine: Routine | null; startWithJson?: boolean }
@@ -94,6 +97,11 @@ function App({ activeWorkout }: { activeWorkout?: Workout }) {
     switch (current.name) {
       case 'list':
         return { title: t('routines.title') }
+      case 'settings':
+        return {
+          title: t('settings.title'),
+          leave: { label: t('settings.back'), icon: <ArrowBackIcon />, onClick: showList },
+        }
       case 'about':
         return {
           title: t('about.title'),
@@ -117,11 +125,13 @@ function App({ activeWorkout }: { activeWorkout?: Workout }) {
       <TopBar
         {...getTopBar(screen)}
         actions={
-          <AppMenu
-            // Only from the list: leaving the editor would lose its changes.
-            onAbout={screen.name === 'list' ? () => setScreen({ name: 'about' }) : undefined}
-            onLanguageError={() => setError('error.languageLoadFailed')}
-          />
+          // Only on the list: leaving the editor from the menu would lose its changes.
+          screen.name === 'list' && (
+            <AppMenu
+              onSettings={() => setScreen({ name: 'settings' })}
+              onAbout={() => setScreen({ name: 'about' })}
+            />
+          )
         }
       />
       <Container
@@ -144,6 +154,13 @@ function App({ activeWorkout }: { activeWorkout?: Workout }) {
             onDelete={(id) => run(() => deleteRoutine(id), 'error.deleteFailed')}
             onArchive={(id) => run(() => moveRoutine(id, ARCHIVE_LIST), 'error.saveFailed')}
             onUnarchive={(id) => run(() => moveRoutine(id, DEFAULT_LIST), 'error.saveFailed')}
+          />
+        )}
+        {screen.name === 'settings' && (
+          <SettingsScreen
+            onChange={(name, value) =>
+              void run(() => changeSetting(name, value), 'error.saveFailed')
+            }
           />
         )}
         {screen.name === 'about' && <AboutScreen />}

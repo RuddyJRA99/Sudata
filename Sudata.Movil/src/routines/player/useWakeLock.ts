@@ -1,9 +1,11 @@
 import { useEffect } from 'react'
 
+export const isWakeLockSupported = 'wakeLock' in navigator
+
 /** Keeps the screen on while active, where the browser allows it. */
 export function useWakeLock(isActive: boolean) {
   useEffect(() => {
-    if (!isActive || !('wakeLock' in navigator)) return
+    if (!isActive || !isWakeLockSupported) return
     let lock: WakeLockSentinel | undefined
     let isRequesting = false
     let cancelled = false

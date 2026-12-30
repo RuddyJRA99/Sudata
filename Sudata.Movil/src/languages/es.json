@@ -179,7 +179,6 @@
   "about.copyright": "© 2026 Sergei Argutin (RepDB)",
   "about.disclaimer": "La información de los ejercicios es orientativa y no es consejo médico. Consulta a un médico antes de empezar un programa de ejercicio.",
   "menu.open": "Más opciones",
-  "menu.back": "Volver",
   "routineLists.label": "Listas de rutinas",
   "routineLists.all": "Todas",
   "routineLists.archive": "Archivadas",
@@ -190,5 +189,14 @@
   "routines.optionsRoutine": "Más opciones de {name}",
   "routines.archive": "Archivar",
   "routines.unarchive": "Desarchivar",
-  "routines.unarchiveRoutine": "Desarchivar {name}"
+  "routines.unarchiveRoutine": "Desarchivar {name}",
+  "settings.title": "Ajustes",
+  "settings.back": "Volver",
+  "settings.keepScreenOn": "Mantener la pantalla encendida",
+  "settings.languageHelp": "Seleccione el idioma de su preferencia",
+  "settings.keepScreenOn.never": "No",
+  "settings.keepScreenOn.timed": "Solo en cuentas regresivas y descansos",
+  "settings.keepScreenOn.always": "En todos los eventos",
+  "settings.keepScreenOnHelp": "Si el teléfono se bloquea, el temporizador sigue contando, pero no suena.",
+  "settings.keepScreenOnUnsupported": "Este navegador no permite mantener la pantalla encendida."
 }

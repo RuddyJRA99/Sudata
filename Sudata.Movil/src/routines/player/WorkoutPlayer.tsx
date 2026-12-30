@@ -4,6 +4,7 @@ import { useEffect, useEffectEvent, useState } from 'react'
 import { ConfirmDialog } from '../../components/ConfirmDialog.tsx'
 import { saveWorkout } from '../../db/workouts.ts'
 import { useLanguage } from '../../languages/language.ts'
+import { useSettings } from '../../settings/settings.ts'
 import {
   completeStep,
   getRemainingMs,
@@ -18,6 +19,7 @@ import type { Workout } from '../workout.ts'
 import { AchievedDrawer } from './AchievedDrawer.tsx'
 import { EventView } from './EventView.tsx'
 import { FinishedView } from './FinishedView.tsx'
+import { shouldKeepScreenOn } from './keepScreenOn.ts'
 import { SCREEN } from './layout.ts'
 import { signalTimeUp, unlockSound } from './signal.ts'
 import { useWakeLock } from './useWakeLock.ts'
@@ -34,6 +36,7 @@ export type PlayerSource =
 /** Performs a routine. It takes the whole screen; leaving it keeps the point reached. */
 export function WorkoutPlayer({ source, onClose }: { source: PlayerSource; onClose: () => void }) {
   const { t } = useLanguage()
+  const { keepScreenOn } = useSettings()
   // null during the count-in.
   const [workout, setWorkout] = useState(() =>
     'resumed' in source && source.resumed.session?.leftAt === undefined ? source.resumed : null,
@@ -98,7 +101,7 @@ export function WorkoutPlayer({ source, onClose }: { source: PlayerSource; onClo
     return () => clearInterval(interval)
   }, [isTiming])
 
-  useWakeLock(!isFinished)
+  useWakeLock(shouldKeepScreenOn(keepScreenOn, workout))
 
   // When the app reopens into a routine there was no touch yet to allow the sound,
   // and the system may stop it while the app is hidden.
